@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--dark:#0f1513;--light:#ebeae4;--soft:#a6a79d;--bg:#f1f0eb;--surface:#e4e3dc;--ink:#151a18;--muted:#5c6158;--accent:#cbb07a;
   --display:"Rethink Sans","Segoe UI",system-ui,sans-serif;--text:"Rethink Sans","Segoe UI",system-ui,sans-serif;--m:clamp(18px,4vw,56px)}
@@ -33,7 +33,7 @@ section{padding-block:clamp(52px,7vw,96px)}
 .first nav a{text-decoration:none;display:inline-block;padding:10px 0}
 .first nav a:hover{color:var(--muted)}
 .first .mid{margin-block:auto;padding-block:clamp(20px,4vh,48px)}
-.first h1{font-family:"Syne",var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(3rem,6.8vw,6rem);margin-bottom:10px}
+.first h1{font-family:"Outfit",var(--display);font-weight:500;letter-spacing:-.025em;font-size:clamp(3rem,6.8vw,6rem);margin-bottom:10px}
 .first .line{color:var(--muted);margin-bottom:clamp(18px,3vh,30px);max-width:46ch}
 .first video{width:100%;aspect-ratio:16/9;background:#000}
 .profiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(22px,2.6vw,34px);margin-top:18px}
@@ -55,16 +55,15 @@ section{padding-block:clamp(52px,7vw,96px)}
   .profiles a[aria-label="Instagram"] svg{height:16px}
 }
 .first .photo{position:relative;min-height:320px}
-.first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 13%);mask-image:linear-gradient(to right,transparent 0,#000 13%)}
+.first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 @media (max-width:860px){
   .first{grid-template-columns:1fr;min-height:0}
   /* en móvil: menú arriba, foto debajo y el nombre montado sobre el fundido de la foto */
   .first .left{display:contents}
   .first nav{order:-2;padding:4px var(--m) 0;position:relative;z-index:2}
-  .first .photo{order:-1;height:106vw;min-height:0;margin-top:-6px}
-  .first .photo img{object-position:50% 6%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 50%,transparent 94%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 50%,transparent 94%)}
-  .first .mid{position:relative;z-index:1;margin:-24vw 0 0;padding:0 var(--m) 26px}
+  .first .photo{order:-1;height:106vw;min-height:0}
+  .first .photo img{object-position:50% 6%}
+  .first .mid{position:relative;z-index:1;margin:0;padding:22px var(--m) 26px}
 }
 
 /* fotos */
