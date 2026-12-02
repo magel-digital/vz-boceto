@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--dark:#0f1513;--light:#ebeae4;--soft:#a6a79d;--bg:#f1f0eb;--surface:#e4e3dc;--ink:#151a18;--muted:#5c6158;--accent:#cbb07a;
   --display:"Rethink Sans","Segoe UI",system-ui,sans-serif;--text:"Rethink Sans","Segoe UI",system-ui,sans-serif;--m:clamp(18px,4vw,56px)}
@@ -33,7 +33,7 @@ section{padding-block:clamp(52px,7vw,96px)}
 .first nav a{text-decoration:none;display:inline-block;padding:10px 0}
 .first nav a:hover,.profiles a:hover{color:var(--accent)}
 .first .mid{margin-block:auto;padding-block:clamp(20px,4vh,48px)}
-.first h1{font-size:clamp(2.8rem,6.4vw,5.6rem);margin-bottom:10px}
+.first h1{font-family:"Outfit",var(--display);font-weight:500;letter-spacing:-.025em;font-size:clamp(3rem,6.8vw,6rem);margin-bottom:10px}
 .first .line{color:var(--soft);margin-bottom:clamp(18px,3vh,30px);max-width:46ch}
 .first video{width:100%;aspect-ratio:16/9;background:#000}
 .profiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(22px,2.6vw,34px);margin-top:18px}
@@ -42,12 +42,22 @@ section{padding-block:clamp(52px,7vw,96px)}
 .profiles svg{display:block;height:24px;width:auto}
 .profiles img{display:block;width:auto;filter:brightness(0) invert(.93)}
 .profiles .fm{font:700 1.05rem/1 var(--text);letter-spacing:-.02em}
+@media (max-width:600px){
+  .profiles{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:12px}
+  .profiles a{gap:4px;min-height:44px}
+  .profiles svg{height:16px}
+  .profiles a[aria-label="Filmmakers"] svg{height:13px!important}
+  .profiles .fm{font-size:.74rem}
+  .profiles a[aria-label="e-Talenta"] img{height:11px!important}
+  .profiles a[aria-label="Salvador Actors"] img{height:19px!important}
+  .profiles a[aria-label="Instagram"] svg{height:18px}
+}
 .first .photo{position:relative;min-height:320px}
-.first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 @media (max-width:860px){
   .first{grid-template-columns:1fr;min-height:0}
   .first .photo{order:-1;height:88vw;min-height:0}
-  .first .photo img{object-position:60% 22%}
+  .first .photo img{object-position:50% 18%}
   .first .mid{margin-block:0;padding-block:18px 6px}
   .first .left{padding-top:8px}
 }
@@ -119,23 +129,23 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
       </p>
     </div>
   </div>
-  <div class="photo"><img src="assets/vz02.jpg" alt="Viviana Zappa sentada, con traje negro, riendo y mirando a un lado" width="1024" height="1365"></div>
+  <div class="photo"><img src="assets/vz04.jpg" alt="Retrato de Viviana Zappa con camisa granate, de frente" width="1024" height="1365"></div>
 </section>
 
 <section class="photos" id="fotos">
   <div class="wrap">
     <h2>Fotos</h2>
     <ul id="grid">
-      <li><button type="button"><img src="assets/vz04.jpg" alt="Primer plano con camisa morada, fondo claro" loading="lazy" width="1024" height="1365"></button></li>
+      <li><button type="button"><img src="assets/foto01.jpg" alt="Viviana Zappa apoyada en el brazo, con camiseta verde" loading="lazy" width="1066" height="1600"></button></li>
       <li><button type="button"><img src="assets/vz07.jpg" alt="Primer plano con labios rojos y pendientes de aro, mirada a cámara" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz01.jpg" alt="Camisa blanca estampada, mano en el pelo, sonriendo" loading="lazy" width="1024" height="1365"></button></li>
+      <li><button type="button"><img src="assets/foto04.jpg" alt="Viviana Zappa con camisa de flores" loading="lazy" width="1066" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto06.jpg" alt="Viviana Zappa con vestido dorado" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto09.jpg" alt="Viviana Zappa con chaqueta negra" loading="lazy" width="1067" height="1600"></button></li>
       <li><button type="button"><img src="assets/vz06.jpg" alt="Sentada en una silla con traje negro, plano entero" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz05.jpg" alt="Camiseta negra de tirantes, fondo claro, mirada seria" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz09.jpg" alt="De frente, pelo hacia atrás y americana negra, gesto serio" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz03.jpg" alt="Sonriendo, con americana negra y camisa blanca" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz10.jpg" alt="Ojos cerrados y sonrisa, americana negra" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz08.jpg" alt="Tres cuartos, americana negra y pendientes de aro" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/vz02.jpg" alt="Sentada con traje negro, riendo" loading="lazy" width="1024" height="1365"></button></li>
+      <li><button type="button"><img src="assets/foto05.jpg" alt="Viviana Zappa con camiseta negra sin mangas" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto13.jpg" alt="Retrato en blanco y negro con chaqueta estampada" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto14.jpg" alt="Perfil en blanco y negro de Viviana Zappa" loading="lazy" width="1066" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto19.jpg" alt="Viviana Zappa de pie, en blanco y negro" loading="lazy" width="1068" height="1600"></button></li>
     </ul>
   </div>
 </section>
