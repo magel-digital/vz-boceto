@@ -42,15 +42,17 @@ section{padding-block:clamp(52px,7vw,96px)}
 .profiles svg{display:block;height:24px;width:auto}
 .profiles img{display:block;width:auto;filter:brightness(0)}
 .profiles .fm{font:700 1.05rem/1 var(--text);letter-spacing:-.02em}
+.profiles .sp{font:700 1.3rem/1 var(--text);letter-spacing:-.045em;padding-bottom:3px}
 @media (max-width:600px){
-  .profiles{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:12px}
-  .profiles a{gap:4px;min-height:44px}
-  .profiles svg{height:16px}
-  .profiles a[aria-label="Filmmakers"] svg{height:13px!important}
-  .profiles .fm{font-size:.74rem}
-  .profiles a[aria-label="e-Talenta"] img{height:11px!important}
-  .profiles a[aria-label="Salvador Actors"] img{height:19px!important}
-  .profiles a[aria-label="Instagram"] svg{height:18px}
+  .profiles{flex-wrap:nowrap;justify-content:space-between;gap:4px;margin-top:12px}
+  .profiles a{gap:3px;min-height:44px}
+  .profiles svg{height:14px}
+  .profiles a[aria-label="Filmmakers"] svg{height:11px!important}
+  .profiles .fm{font-size:.64rem}
+  .profiles .sp{font-size:.86rem}
+  .profiles a[aria-label="e-Talenta"] img{height:9px!important}
+  .profiles a[aria-label="Salvador Actors"] img{height:16px!important}
+  .profiles a[aria-label="Instagram"] svg{height:16px}
 }
 .first .photo{position:relative;min-height:320px}
 .first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
@@ -126,6 +128,7 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
       <video controls playsinline preload="metadata" poster="assets/hero.jpg" src="assets/reel.mp4" aria-label="Reel de Viviana Zappa, 3 minutos 40 segundos"></video>
       <p class="profiles">
         <a href="https://www.imdb.com/name/nm1748875/" rel="noopener" aria-label="IMDb" title="IMDb"><svg viewBox="0 0 64 32" aria-hidden="true"><rect width="64" height="32" rx="4" fill="currentColor"/><text x="32" y="23.6" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="18.5" letter-spacing="-.5" fill="#e2e2e2">IMDb</text></svg></a>
+        <a href="https://app.spotlight.com/3012-8976-3058" rel="noopener" aria-label="Spotlight" title="Spotlight"><span class="sp" aria-hidden="true">spotlight</span></a>
         <a href="https://www.filmmakers.eu/en/actors/viviana-zappa" rel="noopener" aria-label="Filmmakers" title="Filmmakers"><svg viewBox="0 0 190 190" aria-hidden="true" style="height:22px"><circle cx="95" cy="95" r="75" fill="currentColor"/><circle cx="95" cy="95" r="23" fill="#e2e2e2"/></svg><span class="fm" aria-hidden="true">Filmmakers</span></a>
         <a href="https://www.etalenta.eu/members/profile/viviana-zappa" rel="noopener" aria-label="e-Talenta" title="e-Talenta"><img src="assets/logo-etalenta.png" alt="" style="height:19px" width="727" height="127"></a>
         <a href="https://www.salvadoractors.com/internacional/mujeres/t/viviana-zappa-1860" rel="noopener" aria-label="Salvador Actors" title="Salvador Actors"><img src="assets/logo-salvador.svg" alt="" style="height:30px" width="1375" height="430"></a>
