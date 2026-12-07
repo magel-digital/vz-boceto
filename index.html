@@ -8,12 +8,12 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&family=Jost:wght@500&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--dark:#0f1513;--light:#ebeae4;--soft:#a6a79d;--bg:#f1f0eb;--surface:#e4e3dc;--ink:#151a18;--muted:#5c6158;--accent:#cbb07a;
-  --display:"Rethink Sans","Segoe UI",system-ui,sans-serif;--text:"Rethink Sans","Segoe UI",system-ui,sans-serif;--m:clamp(18px,4vw,56px)}
+  --display:"Rethink Sans","Segoe UI",system-ui,sans-serif;--text:"Rethink Sans","Segoe UI",system-ui,sans-serif;--m:clamp(18px,4vw,56px);--nav:48px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--text)}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.22em}
@@ -28,40 +28,40 @@ section{padding-block:clamp(52px,7vw,96px)}
 
 /* primera pantalla: todo a la vista */
 .first{--hero:#e2e2e2;background:var(--hero);color:var(--ink);display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);min-height:100svh}
-.first .left{display:flex;flex-direction:column;padding:22px var(--m) clamp(22px,3vw,40px)}
+.first .left{display:flex;flex-direction:column;padding:0 var(--m) clamp(22px,3vw,40px)}
+.first nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav);display:flex;align-items:center;padding:0 var(--m);background:rgba(226,226,226,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .first nav ul{display:flex;flex-wrap:wrap;gap:8px clamp(16px,2.4vw,30px)}
 .first nav a{text-decoration:none;display:inline-block;padding:10px 0}
 .first nav a:hover{color:var(--muted)}
-.first .mid{margin-block:auto;padding-block:clamp(20px,4vh,48px)}
-.first h1{font-family:"Outfit",var(--display);font-weight:500;letter-spacing:-.025em;font-size:clamp(3rem,6.8vw,6rem);margin-bottom:10px}
-.first .line{color:var(--muted);margin-bottom:clamp(18px,3vh,30px);max-width:46ch}
+.first .mid{padding-top:calc(var(--nav) + (100svh - var(--nav)) * .44)}
+.first h1{font-family:"Outfit",var(--display);font-weight:300;letter-spacing:-.02em;font-size:clamp(3rem,6.8vw,6rem);margin-bottom:clamp(22px,3.4vh,34px)}
 .first video{width:100%;aspect-ratio:16/9;background:#000}
 .profiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(22px,2.6vw,34px);margin-top:18px}
-.profiles a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--ink);opacity:.78;text-decoration:none;transition:opacity .2s}
-.profiles a:hover,.profiles a:focus-visible{opacity:1;color:var(--ink)}
+.profiles a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--ink);text-decoration:none;transition:opacity .2s}
+.profiles a:hover{opacity:.75}
 .profiles svg{display:block;height:24px;width:auto}
-.profiles img{display:block;width:auto;filter:brightness(0)}
-.profiles .fm{font:700 1.05rem/1 var(--text);letter-spacing:-.02em}
-.profiles svg.sp{height:11px;width:auto}
+.profiles img{display:block;width:auto}
+.profiles a.spot{min-height:0;gap:6px;padding:6px 10px 6px 4px;border-radius:17.5px;background:#5938bb;color:#fff;font:500 1rem/1 "Jost","Futura","Gill Sans",sans-serif}
+.profiles a.spot:hover{opacity:1;background:#4a2da3}
+.spot .ring{width:20px;height:20px;border-radius:50%;background:conic-gradient(#4939bd,#136fde,#05baf1,#2ef5fa,#d8fffe,#fff,#ffffe7,#fefd65,#fed404,#fa062a,#cf025f,#8c1490,#4939bd);-webkit-mask:radial-gradient(closest-side,transparent 71%,#000 74%);mask:radial-gradient(closest-side,transparent 71%,#000 74%)}
 @media (max-width:600px){
   .profiles{flex-wrap:nowrap;justify-content:space-between;gap:4px;margin-top:12px}
   .profiles a{gap:3px;min-height:44px}
   .profiles svg{height:14px}
-  .profiles a[aria-label="Filmmakers"] svg{height:11px!important}
-  .profiles .fm{font-size:.64rem}
-  .profiles svg.sp{height:10px}
+  .profiles a[aria-label="IMDb"] img{height:15px!important}
+  .profiles a[aria-label="Filmmakers"] img{height:16px!important}
+  .profiles a.spot{font-size:.72rem;padding:4px 7px 4px 3px;gap:4px}
+  .spot .ring{width:14px;height:14px}
   .profiles a[aria-label="e-Talenta"] img{height:9px!important}
-  .profiles a[aria-label="Salvador Actors"] img{height:16px!important}
   .profiles a[aria-label="Instagram"] svg{height:16px}
 }
-.first .photo{position:relative;min-height:320px}
+.first .photo{position:sticky;top:var(--nav);align-self:start;height:calc(100svh - var(--nav));margin-top:var(--nav);min-height:320px}
 .first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 @media (max-width:860px){
-  .first{grid-template-columns:1fr;min-height:0}
-  /* en móvil: menú arriba, foto debajo y el nombre montado sobre el fundido de la foto */
+  .first{grid-template-columns:1fr;min-height:0;padding-top:var(--nav)!important}
+  /* en móvil: menú fijo arriba, foto y debajo el nombre */
   .first .left{display:contents}
-  .first nav{order:-2;padding:4px var(--m) 0;position:relative;z-index:2}
-  .first .photo{order:-1;height:106vw;min-height:0}
+  .first .photo{order:-1;position:relative;top:auto;margin-top:0;height:106vw;min-height:0}
   .first .photo img{object-position:50% 6%}
   .first .mid{position:relative;z-index:1;margin:0;padding:22px var(--m) 26px}
 }
@@ -109,6 +109,7 @@ section{padding-block:clamp(52px,7vw,96px)}
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94svh}
 dialog::backdrop{background:rgba(8,10,9,.92)}
 dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-out}
+@media print{.first,.photos,.contact,dialog,#pdf{display:none!important}.cv{background:#fff;padding:0}body{background:#fff}.cv tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -125,14 +126,12 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
     </nav>
     <div class="mid">
       <h1>Viviana Zappa</h1>
-      <p class="line">Actriz. Italiano, inglés, español, francés, portugués y catalán.</p>
       <video controls playsinline preload="metadata" poster="assets/hero.jpg" src="assets/reel-2026-08.mp4" aria-label="Reel de Viviana Zappa, 2 minutos 21 segundos"></video>
       <p class="profiles">
-        <a href="https://www.imdb.com/name/nm1748875/" rel="noopener" aria-label="IMDb" title="IMDb"><svg viewBox="0 0 64 32" aria-hidden="true"><rect width="64" height="32" rx="4" fill="currentColor"/><text x="32" y="23.6" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="18.5" letter-spacing="-.5" fill="#e2e2e2">IMDb</text></svg></a>
-        <a href="https://app.spotlight.com/3012-8976-3058" rel="noopener" aria-label="Spotlight" title="Spotlight"><svg class="sp" viewBox="0 62 1170 152" aria-hidden="true" fill="currentColor"><path d="M23.9 197.8C18.1 195.2 13.1 191.6 9 186.9 4.9 182.1 1.9 176.7 0 170.4L17.9 162.9C20.4 169.7 23.8 174.9 28.1 178.3 32.4 181.8 37.6 183.5 43.6 183.5 47.4 183.5 50.8 182.7 53.7 181.1 56.6 179.6 58.8 177.3 60.4 174.5 61.9 171.7 62.7 168.4 62.7 164.8 62.7 161 62 157.6 60.6 154.8 59.2 152.1 56.8 149.4 53.3 146.8 49.8 144.1 44.7 141.3 38 138.3 30.2 134.7 24.1 131.3 19.6 127.9 15 124.6 11.6 120.8 9.4 116.6 7.1 112.4 6 107.4 6 101.7 6 95.5 7.5 89.9 10.7 84.9 13.9 79.8 18.3 75.8 23.9 72.9 29.5 69.9 35.8 68.5 42.7 68.5 51.1 68.5 58.5 70.5 64.8 74.5 71.1 78.5 76 84.1 79.7 91.1L63.3 100.5C60.6 95.8 57.6 92.4 54.4 90.2 51.2 87.9 47.3 86.8 42.7 86.8 39.3 86.8 36.3 87.5 33.7 88.9 31.1 90.2 29 92 27.6 94.3 26.1 96.5 25.4 98.9 25.4 101.7 25.4 104.3 26 106.6 27.4 108.7 28.8 110.8 31.2 113 34.7 115.3 38.2 117.5 43.3 120.2 50 123.3 58.1 127 64.5 130.9 69.1 134.8 73.8 138.7 77.1 143.1 79.2 147.9 81.2 152.7 82.2 158.5 82.2 165.2 82.2 172.4 80.5 178.8 77.1 184.4 73.7 190 69.1 194.2 63.2 197.2 57.4 200.3 50.8 201.8 43.6 201.8 36.3 201.7 29.8 200.5 23.9 197.8Z"/><path d="M145.7 201.7V73.4H167.7C183.7 73.4 196 76.4 204.7 82.4 213.4 88.4 217.7 98.1 217.7 111.4 217.7 119.2 215.9 126 212.3 131.8 208.7 137.6 203.6 142 197 145.1 190.4 148.1 182.8 149.7 174.2 149.7H165.1V201.8H145.7ZM172.5 131.6C181.2 131.6 187.8 129.9 192.3 126.3 196.8 122.8 199 117.8 199 111.2 199 97.9 189.9 91.3 171.6 91.3H165.1V131.6Z"/><path d="M323.9 209.3C284.4 209.3 252.3 177.2 252.3 137.7 252.3 98.1 284.4 66 323.9 66 363.5 66 395.6 98.1 395.6 137.7 395.6 177.2 363.5 209.3 323.9 209.3ZM323.9 84.5C294.6 84.5 270.8 108.4 270.8 137.7 270.8 167 294.6 190.9 323.9 190.9 353.3 190.9 377.1 167 377.1 137.7 377.1 108.3 353.3 84.5 323.9 84.5Z"/><path d="M473.7 201.7H454.4V91.6H424.8V73.4H503.1V91.6H473.7Z"/><path d="M618.8 201.7H561.6V73.4H581V183.5H618.8Z"/><path d="M693 201.7H673.6V73.4H693Z"/><path d="M788.1 192.8C778.2 186.9 770.2 178.8 764.4 168.6 758.6 158.5 755.6 147.4 755.6 135.5 755.6 123 758.6 111.7 764.7 101.5 770.7 91.3 778.8 83.2 789.1 77.3 799.4 71.4 810.6 68.4 822.7 68.4 833 68.4 842.3 70.5 850.5 74.6 858.8 78.7 867 85.4 875.3 94.7L861.5 107.8C851 93.8 838.1 86.8 823 86.8 814.2 86.8 806.1 89 798.8 93.2 791.5 97.5 785.7 103.3 781.4 110.8 777.2 118.2 775 126.4 775 135.5 775 144.6 777.2 152.8 781.7 160.2 786.1 167.6 791.9 173.4 799.1 177.5 806.3 181.6 813.8 183.7 821.5 183.7 828.4 183.7 834.7 182.2 840.4 179.3 846.1 176.3 850.6 172.4 854 167.4 857.4 162.4 859.4 156.9 860 150.9V150.7H828V132.5H881.1V136.7C881.1 149.7 878.6 161 873.7 170.9 868.7 180.7 861.8 188.3 852.7 193.7 843.7 199.1 833.1 201.8 821 201.8 809.1 201.7 798.1 198.8 788.1 192.8Z"/><path d="M963.2 201.7H943.7V73.4H963.2V123.6H1018.5V73.4H1037.9V201.7H1018.5V141.8H963.2Z"/><path d="M1140.6 201.7H1121.3V91.6H1091.7V73.4H1170V91.6H1140.6Z"/></svg></a>
-        <a href="https://www.filmmakers.eu/en/actors/viviana-zappa" rel="noopener" aria-label="Filmmakers" title="Filmmakers"><svg viewBox="0 0 190 190" aria-hidden="true" style="height:22px"><circle cx="95" cy="95" r="75" fill="currentColor"/><circle cx="95" cy="95" r="23" fill="#e2e2e2"/></svg><span class="fm" aria-hidden="true">Filmmakers</span></a>
+        <a href="https://www.imdb.com/name/nm1748875/" rel="noopener" aria-label="IMDb" title="IMDb"><img src="assets/logo-imdb.svg" alt="" style="height:26px" width="575" height="290"></a>
+        <a class="spot" href="https://app.spotlight.com/3012-8976-3058" rel="noopener" aria-label="Spotlight" title="Spotlight"><span class="ring" aria-hidden="true"></span><span aria-hidden="true">Spotlight</span></a>
+        <a href="https://www.filmmakers.eu/en/actors/viviana-zappa" rel="noopener" aria-label="Filmmakers" title="Filmmakers"><img src="assets/logo-filmmakers.svg" alt="" style="height:30px" width="880" height="200"></a>
         <a href="https://www.etalenta.eu/members/profile/viviana-zappa" rel="noopener" aria-label="e-Talenta" title="e-Talenta"><img src="assets/logo-etalenta.png" alt="" style="height:19px" width="727" height="127"></a>
-        <a href="https://www.salvadoractors.com/internacional/mujeres/t/viviana-zappa-1860" rel="noopener" aria-label="Salvador Actors" title="Salvador Actors"><img src="assets/logo-salvador.svg" alt="" style="height:30px" width="1375" height="430"></a>
         <a href="https://www.instagram.com/vzappa/" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></svg></a>
       </p>
     </div>
@@ -160,7 +159,7 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
 
 <section class="cv" id="cv">
   <div class="wrap">
-    <div class="head"><h2>CV</h2><a class="btn" href="#cv" id="pdf">Descargar en PDF</a></div>
+    <div class="head"><h2>CV</h2><button class="btn" type="button" id="pdf" onclick="window.print()">Descargar en PDF</button></div>
     <div class="cols">
       <div>
         <table>
@@ -261,6 +260,17 @@ const dlg=document.getElementById('zoom'),zi=document.getElementById('zi');
 document.querySelectorAll('#grid button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;dlg.showModal()}));
 dlg.addEventListener('click',()=>dlg.close());
 document.getElementById('pdf').addEventListener('click',e=>{e.preventDefault();e.target.textContent='PDF pendiente de la ficha confirmada'});
+</script>
+<script>
+// Prueba de letras para el nombre: ?letra=a…f (ver tipos.html). Sin parámetro, se queda Outfit.
+(function(){
+  var f={a:'Outfit',b:'Jost',c:'Manrope',d:'DM Sans',e:'Figtree',f:'Work Sans'}[new URLSearchParams(location.search).get('letra')];
+  if(!f||f==='Outfit')return;
+  var l=document.createElement('link');l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@300&display=swap';
+  document.head.appendChild(l);
+  document.querySelector('.first h1').style.fontFamily='"'+f+'",var(--display)';
+})();
 </script>
 </body>
 </html>
