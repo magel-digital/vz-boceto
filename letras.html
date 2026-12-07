@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letras para el nombre</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--hero:#e2e2e2;--ink:#151a18;--muted:#5c6158;--line:#cfcfcf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hero);color:var(--ink);font:400 1rem/1.5 "Rethink Sans",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+header p{color:var(--muted);max-width:66ch;margin:6px 0 0}
+h1{font-weight:500;font-size:1.4rem;margin:0}
+.tools{position:sticky;top:0;z-index:2;background:var(--hero);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:14px 0;margin-top:14px;border-bottom:1px solid var(--line)}
+.tools span{color:var(--muted);margin-right:4px}
+.tools button{font:500 .95rem/1 "Rethink Sans",sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--hero)}
+.tools input{font:inherit;min-height:40px;padding:0 10px;border:1px solid var(--line);background:#fff;min-width:0;flex:1 1 200px;max-width:300px}
+h2{font-weight:500;font-size:1.05rem;color:var(--muted);margin:38px 0 0;text-transform:uppercase;letter-spacing:.08em}
+ol{list-style:none;padding:0;margin:8px 0 0}
+li{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:8px 28px;align-items:center;padding:clamp(16px,2.6vw,26px) 0;border-top:1px solid var(--line)}
+.name{font-size:clamp(2.4rem,6.6vw,5.4rem);line-height:1.05;margin:0;overflow-wrap:anywhere}
+body.mayus .name{text-transform:uppercase;font-size:clamp(2rem,5vw,4.2rem)}
+body.esp .name{letter-spacing:.12em}
+.meta b{display:block;font-weight:500}
+.meta span{display:block;color:var(--muted);font-size:.92rem}
+.meta a{display:inline-block;margin-top:6px;color:var(--ink);font-weight:500;padding:8px 0}
+@media (max-width:700px){li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Su nombre: 30 letras en 5 estilos</h1>
+  <p>Todas son gratuitas (Google Fonts). Arriba puedes cambiar el texto y probar en mayúsculas o con más espacio entre letras. «Verla en la web» abre la web con esa letra y esos ajustes, sin cambiar nada más.</p>
+</header>
+<div class="tools" role="group" aria-label="Ajustes">
+  <span>Probar:</span>
+  <button type="button" id="mayus" aria-pressed="false">MAYÚSCULAS</button>
+  <button type="button" id="esp" aria-pressed="false">Más espacio</button>
+  <input id="texto" type="text" value="Viviana Zappa" aria-label="Texto de prueba">
+</div>
+<div id="lista"></div>
+</main>
+<script src="assets/letras.js"></script>
+<script>
+var L = window.LETRAS, lista = document.getElementById('lista');
+// Carga todas las letras en una sola petición.
+var link = document.createElement('link'); link.rel = 'stylesheet';
+link.href = 'https://fonts.googleapis.com/css2?' + L.map(function (l) { return 'family=' + l.f.replace(/ /g, '+') + ':wght@' + l.w; }).join('&') + '&display=swap';
+document.head.appendChild(link);
+var grupo = null, ol, n = 0, letra = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123';
+L.forEach(function (l) {
+  if (l.g !== grupo) { grupo = l.g; var h = document.createElement('h2'); h.textContent = grupo; lista.appendChild(h); ol = document.createElement('ol'); lista.appendChild(ol); }
+  var li = document.createElement('li');
+  li.innerHTML = '<p class="name"></p><p class="meta"><b></b><span></span><a>Verla en la web →</a></p>';
+  var p = li.querySelector('.name'); p.textContent = 'Viviana Zappa'; p.style.fontFamily = '"' + l.f + '"'; p.style.fontWeight = l.w;
+  li.querySelector('b').textContent = (n + 1) + ' · ' + l.f;
+  li.querySelector('span').textContent = l.n;
+  li.querySelector('a').dataset.k = l.k;
+  ol.appendChild(li); n++;
+});
+function enlaces() {
+  var m = document.body.classList.contains('mayus'), e = document.body.classList.contains('esp');
+  document.querySelectorAll('.meta a').forEach(function (a) { a.href = './?letra=' + a.dataset.k + (m ? '&mayus=1' : '') + (e ? '&esp=1' : ''); });
+}
+['mayus', 'esp'].forEach(function (id) {
+  var b = document.getElementById(id);
+  b.addEventListener('click', function () { var on = document.body.classList.toggle(id); b.setAttribute('aria-pressed', on); enlaces(); });
+});
+document.getElementById('texto').addEventListener('input', function (ev) {
+  var t = ev.target.value || 'Viviana Zappa';
+  document.querySelectorAll('.name').forEach(function (p) { p.textContent = t; });
+});
+enlaces();
+</script>
+</body>
+</html>
