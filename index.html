@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viviana Zappa — actriz</title>
-<meta name="description" content="Viviana Zappa, actriz italiana. Reel, fotos, CV y representantes en Italia, España y Portugal.">
+<title>Viviana Zappa — actress</title>
+<meta name="description" content="Viviana Zappa, Italian actress. Showreel, photos, CV and agents in Italy, Spain and Portugal.">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="https://magel-digital.github.io/vz-boceto/">
+<link rel="alternate" hreflang="it" href="https://magel-digital.github.io/vz-boceto/it/">
+<link rel="alternate" hreflang="es" href="https://magel-digital.github.io/vz-boceto/es/">
+<link rel="alternate" hreflang="ca" href="https://magel-digital.github.io/vz-boceto/ca/">
+<link rel="alternate" hreflang="x-default" href="https://magel-digital.github.io/vz-boceto/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&family=Jost:wght@500&family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,8 +38,14 @@ section{padding-block:clamp(52px,7vw,96px)}
 .first nav ul{display:flex;flex-wrap:wrap;gap:8px clamp(16px,2.4vw,30px)}
 .first nav a{text-decoration:none;display:inline-block;padding:10px 0}
 .first nav a:hover{color:var(--muted)}
-.first .mid{padding-top:calc(var(--nav) + (100svh - var(--nav)) * .44)}
-.first h1{font-family:"Outfit",var(--display);font-weight:300;letter-spacing:-.02em;font-size:clamp(3rem,6.8vw,6rem);margin-bottom:clamp(22px,3.4vh,34px)}
+.first nav{justify-content:space-between;gap:12px}
+.first nav .langs{gap:4px 14px;font-size:.92rem}
+.first nav .langs a{color:var(--muted)}
+.first nav .langs a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:420px){.first nav ul{gap:0 14px}.first nav .langs{gap:0 9px}}
+.first .mid{flex:1;display:flex;flex-direction:column;padding-top:calc(var(--nav) + clamp(16px,3.4vh,34px))}
+.first .mid video{order:-1}
+.first h1{font-family:"Outfit",var(--display);font-weight:300;letter-spacing:-.02em;font-size:clamp(3rem,6.8vw,6rem);margin-block:auto;padding-block:clamp(18px,3vh,30px)}
 .first video{width:100%;aspect-ratio:16/9;background:#000}
 .profiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(22px,2.6vw,34px);margin-top:18px}
 .profiles a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--ink);text-decoration:none;transition:opacity .2s}
@@ -55,15 +66,16 @@ section{padding-block:clamp(52px,7vw,96px)}
   .profiles a[aria-label="e-Talenta"] img{height:9px!important}
   .profiles a[aria-label="Instagram"] svg{height:16px}
 }
-.first .photo{position:sticky;top:var(--nav);align-self:start;height:calc(100svh - var(--nav));margin-top:var(--nav);min-height:320px}
+.first .photo{position:relative;margin-top:var(--nav);min-height:320px}
 .first .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 @media (max-width:860px){
   .first{grid-template-columns:1fr;min-height:0;padding-top:var(--nav)!important}
   /* en móvil: menú fijo arriba, foto y debajo el nombre */
   .first .left{display:contents}
-  .first .photo{order:-1;position:relative;top:auto;margin-top:0;height:106vw;min-height:0}
+  .first .photo{order:-1;margin-top:0;height:106vw;min-height:0}
   .first .photo img{object-position:50% 6%}
-  .first .mid{position:relative;z-index:1;margin:0;padding:22px var(--m) 26px}
+  .first .mid{display:block;position:relative;z-index:1;margin:0;padding:22px var(--m) 26px}
+  .first h1{margin:0 0 22px;padding:0}
 }
 
 /* fotos */
@@ -117,16 +129,17 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
 <main>
 <section class="first" id="inicio" style="padding:0">
   <div class="left">
-    <nav aria-label="Principal">
+    <nav aria-label="Main">
       <ul>
-        <li><a href="#fotos">Fotos</a></li>
+        <li><a href="#fotos">Photos</a></li>
         <li><a href="#cv">CV</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto">Contact</a></li>
       </ul>
+      <ul class="langs"><li><a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="it/" lang="it" hreflang="it" title="Italiano">IT</a></li><li><a href="es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="ca/" lang="ca" hreflang="ca" title="Català">CA</a></li></ul>
     </nav>
     <div class="mid">
       <h1>Viviana Zappa</h1>
-      <video controls playsinline preload="metadata" poster="assets/hero.jpg" src="assets/reel-2026-08.mp4" aria-label="Reel de Viviana Zappa, 2 minutos 21 segundos"></video>
+      <video controls playsinline preload="metadata" poster="assets/hero.jpg" src="assets/reel-2026-08.mp4" aria-label="Viviana Zappa showreel, 2 minutes 21 seconds"></video>
       <p class="profiles">
         <a href="https://www.imdb.com/name/nm1748875/" rel="noopener" aria-label="IMDb" title="IMDb"><img src="assets/logo-imdb.svg" alt="" style="height:26px" width="575" height="290"></a>
         <a class="spot" href="https://app.spotlight.com/3012-8976-3058" rel="noopener" aria-label="Spotlight" title="Spotlight"><span class="ring" aria-hidden="true"></span><span aria-hidden="true">Spotlight</span></a>
@@ -136,35 +149,35 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
       </p>
     </div>
   </div>
-  <div class="photo"><img src="assets/vz04.jpg" alt="Retrato de Viviana Zappa con camisa granate, de frente" width="1024" height="1365"></div>
+  <div class="photo"><img src="assets/vz04.jpg" alt="Portrait of Viviana Zappa in a burgundy shirt, facing the camera" width="1024" height="1365"></div>
 </section>
 
 <section class="photos" id="fotos">
   <div class="wrap">
-    <h2>Fotos</h2>
+    <h2>Photos</h2>
     <ul id="grid">
-      <li><button type="button"><img src="assets/foto01.jpg" alt="Viviana Zappa apoyada en el brazo, con camiseta verde" loading="lazy" width="1066" height="1600"></button></li>
-      <li><button type="button"><img src="assets/vz07.jpg" alt="Primer plano con labios rojos y pendientes de aro, mirada a cámara" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/foto04.jpg" alt="Viviana Zappa con camisa de flores" loading="lazy" width="1066" height="1600"></button></li>
-      <li><button type="button"><img src="assets/foto06.jpg" alt="Viviana Zappa con vestido dorado" loading="lazy" width="1067" height="1600"></button></li>
-      <li><button type="button"><img src="assets/foto09.jpg" alt="Viviana Zappa con chaqueta negra" loading="lazy" width="1067" height="1600"></button></li>
-      <li><button type="button"><img src="assets/vz06.jpg" alt="Sentada en una silla con traje negro, plano entero" loading="lazy" width="1024" height="1365"></button></li>
-      <li><button type="button"><img src="assets/foto05.jpg" alt="Viviana Zappa con camiseta negra sin mangas" loading="lazy" width="1067" height="1600"></button></li>
-      <li><button type="button"><img src="assets/foto13.jpg" alt="Retrato en blanco y negro con chaqueta estampada" loading="lazy" width="1067" height="1600"></button></li>
-      <li><button type="button"><img src="assets/foto14.jpg" alt="Perfil en blanco y negro de Viviana Zappa" loading="lazy" width="1066" height="1600"></button></li>
-      <li><button type="button"><img src="assets/foto19.jpg" alt="Viviana Zappa de pie, en blanco y negro" loading="lazy" width="1068" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto01.jpg" alt="Viviana Zappa leaning on her arm, in a green T-shirt" loading="lazy" width="1066" height="1600"></button></li>
+      <li><button type="button"><img src="assets/vz07.jpg" alt="Close-up with red lips and hoop earrings, looking at the camera" loading="lazy" width="1024" height="1365"></button></li>
+      <li><button type="button"><img src="assets/foto04.jpg" alt="Viviana Zappa in a floral shirt" loading="lazy" width="1066" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto06.jpg" alt="Viviana Zappa in a gold dress" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto09.jpg" alt="Viviana Zappa in a black jacket" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/vz06.jpg" alt="Seated on a chair in a black suit, full shot" loading="lazy" width="1024" height="1365"></button></li>
+      <li><button type="button"><img src="assets/foto05.jpg" alt="Viviana Zappa in a black sleeveless top" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto13.jpg" alt="Black-and-white portrait in a patterned jacket" loading="lazy" width="1067" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto14.jpg" alt="Black-and-white profile of Viviana Zappa" loading="lazy" width="1066" height="1600"></button></li>
+      <li><button type="button"><img src="assets/foto19.jpg" alt="Viviana Zappa standing, in black and white" loading="lazy" width="1068" height="1600"></button></li>
     </ul>
   </div>
 </section>
 
 <section class="cv" id="cv">
   <div class="wrap">
-    <div class="head"><h2>CV</h2><button class="btn" type="button" id="pdf" onclick="window.print()">Descargar en PDF</button></div>
+    <div class="head"><h2>CV</h2><button class="btn" type="button" id="pdf" onclick="window.print()">Download PDF</button></div>
     <div class="cols">
       <div>
         <table>
-          <caption>Televisión</caption>
-          <thead><tr><th>Título</th><th>Dirección</th><th>Producción</th></tr></thead>
+          <caption>Television</caption>
+          <thead><tr><th>Title</th><th>Director</th><th>Production</th></tr></thead>
           <tr><td>Imma Tataranni, sostituto procuratore</td><td>Francesco Amato</td><td>Rai Italia</td></tr>
           <tr><td>Doc, nelle tue mani</td><td>Nicola Abbatangelo</td><td>Rai Italia</td></tr>
           <tr><td>One Trillion Dollars</td><td>Florian Baxmeyer</td><td>Paramount+</td></tr>
@@ -176,64 +189,64 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
           <tr><td>O Caçador</td><td>José Alvarenga</td><td>Rede Globo</td></tr>
         </table>
         <table>
-          <caption>Cine</caption>
-          <thead><tr><th>Título</th><th>Dirección</th><th>Producción</th></tr></thead>
+          <caption>Film</caption>
+          <thead><tr><th>Title</th><th>Director</th><th>Production</th></tr></thead>
           <tr><td>Hallo Betty</td><td>Pierre Monnard</td><td>C-Films</td></tr>
           <tr><td>L’home dels nassos</td><td>Abigail Schaaff</td><td>Halley Production</td></tr>
           <tr><td>Principessa</td><td>Giorgio Arcelli</td><td>Film-ON Italia</td></tr>
         </table>
         <table>
-          <caption>Cortometrajes</caption>
-          <thead><tr><th>Título</th><th>Dirección</th><th>Producción</th></tr></thead>
+          <caption>Short films</caption>
+          <thead><tr><th>Title</th><th>Director</th><th>Production</th></tr></thead>
           <tr><td>Domani all’alba</td><td>Giulia Palaia</td><td>Frabiato Films</td></tr>
           <tr><td>Nachten</td><td>Rabea Egg</td><td>Rabea Egg</td></tr>
         </table>
         <table>
-          <caption>Teatro</caption>
-          <thead><tr><th>Título</th><th>Dirección</th><th>Compañía</th></tr></thead>
-          <tr><td>Il colloquio</td><td>Sonia Espinosa</td><td>Ex-novo teatro (Suiza)</td></tr>
-          <tr><td>Habitación de matrimonio</td><td>Sonia Espinosa</td><td>La Nuestra (España)</td></tr>
-          <tr><td>El millor per als nostres fills</td><td>Simona Quartucci</td><td>La Cítrica (España)</td></tr>
-          <tr><td>La edad de la ciruela</td><td>Valentina Calandriello</td><td>Momo teatro (España)</td></tr>
+          <caption>Stage</caption>
+          <thead><tr><th>Title</th><th>Director</th><th>Company</th></tr></thead>
+          <tr><td>Il colloquio</td><td>Sonia Espinosa</td><td>Ex-novo teatro (Switzerland)</td></tr>
+          <tr><td>Habitación de matrimonio</td><td>Sonia Espinosa</td><td>La Nuestra (Spain)</td></tr>
+          <tr><td>El millor per als nostres fills</td><td>Simona Quartucci</td><td>La Cítrica (Spain)</td></tr>
+          <tr><td>La edad de la ciruela</td><td>Valentina Calandriello</td><td>Momo teatro (Spain)</td></tr>
         </table>
         <table>
-          <caption>Webserie</caption>
-          <thead><tr><th>Título</th><th>Dirección</th><th>Producción</th></tr></thead>
+          <caption>Web series</caption>
+          <thead><tr><th>Title</th><th>Director</th><th>Production</th></tr></thead>
           <tr><td>Sant Just Fever</td><td>Pau Ardèvol</td><td>Mun Films</td></tr>
         </table>
         <table>
-          <caption>Formación y talleres</caption>
-          <thead><tr><th>Curso</th><th>Escuela</th><th>Profesor/a</th></tr></thead>
-          <tr><td>Técnica Meisner</td><td>JGC’s Program (Barcelona)</td><td>Javier Galitó-Cava</td></tr>
+          <caption>Training & workshops</caption>
+          <thead><tr><th>Course</th><th>School</th><th>Teacher</th></tr></thead>
+          <tr><td>Meisner Technique</td><td>JGC’s Program (Barcelona)</td><td>Javier Galitó-Cava</td></tr>
           <tr><td>The organic creative process</td><td>AADPC (Barcelona)</td><td>John Strasberg</td></tr>
-          <tr><td>Interpretación para cine</td><td>CECC (Barcelona)</td><td>Maria Escalona</td></tr>
-          <tr><td>Interpretación para cine</td><td>Studio Fátima Toledo (São Paulo)</td><td>Paco Abreu</td></tr>
-          <tr><td>Interpretación en inglés</td><td>Frank Stein Studio (Barcelona)</td><td>Luci Lenox</td></tr>
-          <tr><td>Interpretación en francés</td><td>Frank Stein Studio (Barcelona)</td><td>Natalie Cheron</td></tr>
-          <tr><td>Voz: método Linklater aplicado a Shakespeare</td><td></td><td>Christine Adaire</td></tr>
-          <tr><td>Interpretación ante la cámara</td><td>AADPC (Barcelona)</td><td>Bob McAndrews</td></tr>
+          <tr><td>Acting for film</td><td>CECC (Barcelona)</td><td>Maria Escalona</td></tr>
+          <tr><td>Acting for film</td><td>Studio Fátima Toledo (São Paulo)</td><td>Paco Abreu</td></tr>
+          <tr><td>Acting in English</td><td>Frank Stein Studio (Barcelona)</td><td>Luci Lenox</td></tr>
+          <tr><td>Acting in French</td><td>Frank Stein Studio (Barcelona)</td><td>Natalie Cheron</td></tr>
+          <tr><td>Voice: Linklater method applied to Shakespeare</td><td></td><td>Christine Adaire</td></tr>
+          <tr><td>Acting for the camera</td><td>AADPC (Barcelona)</td><td>Bob McAndrews</td></tr>
         </table>
       </div>
       <div class="side">
         <div>
-          <h3>Datos</h3>
+          <h3>Details</h3>
           <dl>
-            <dt>Altura</dt><dd>168 cm</dd>
-            <dt>Pelo</dt><dd>Gris</dd>
-            <dt>Ojos</dt><dd>Azules</dd>
+            <dt>Height</dt><dd>168 cm</dd>
+            <dt>Hair</dt><dd>Grey</dd>
+            <dt>Eyes</dt><dd>Blue</dd>
           </dl>
         </div>
         <div>
-          <h3>Dónde está</h3>
-          <ul><li>Barcelona (España), base</li><li>También: Piacenza (Italia) y Locarno (Suiza)</li></ul>
+          <h3>Location</h3>
+          <ul><li>Based in Barcelona (Spain)</li><li>Also: Piacenza (Italy) and Locarno (Switzerland)</li></ul>
         </div>
         <div>
-          <h3>Idiomas</h3>
-          <ul><li>Italiano, lengua materna</li><li>Inglés, español, francés, portugués y catalán, muy fluidos</li><li>Alemán, conversacional</li></ul>
+          <h3>Languages</h3>
+          <ul><li>Italian, mother tongue</li><li>English, Spanish, French, Portuguese and Catalan, very fluent</li><li>German, conversational</li></ul>
         </div>
         <div>
-          <h3>Habilidades</h3>
-          <ul><li>Canto: contralto (B2–D5)</li><li>Natación, yoga y remo (nivel alto)</li><li>Claqué</li><li>Boxeo</li><li>Salsa</li></ul>
+          <h3>Skills</h3>
+          <ul><li>Singing: alto (B2–D5)</li><li>Swimming, yoga and rowing (highly skilled)</li><li>Tap dance</li><li>Boxing</li><li>Salsa</li></ul>
         </div>
       </div>
     </div>
@@ -242,35 +255,24 @@ dialog img{max-width:94vw;max-height:94svh;width:auto;height:auto;cursor:zoom-ou
 
 <section class="contact" id="contacto">
   <div class="wrap">
-    <h2>Contacto</h2>
+    <h2>Contact</h2>
     <ul>
-      <li><h3>Italia</h3><p class="who">Angelo Curti</p><p>Teatri Uniti</p><a href="mailto:angelo@teatriuniti.it">angelo@teatriuniti.it</a></li>
-      <li><h3>España</h3><p class="who">Núria Cano</p><p>Salvador Actors</p><a href="mailto:actors@salvadoractors.com">actors@salvadoractors.com</a></li>
+      <li><h3>Italy</h3><p class="who">Angelo Curti</p><p>Teatri Uniti</p><a href="mailto:angelo@teatriuniti.it">angelo@teatriuniti.it</a></li>
+      <li><h3>Spain</h3><p class="who">Núria Cano</p><p>Salvador Actors</p><a href="mailto:actors@salvadoractors.com">actors@salvadoractors.com</a></li>
       <li><h3>Portugal</h3><p class="who">HIT Management</p><p>Mariana Fernandes</p><a href="mailto:mariana.fernandes@hitmanagement.pt">mariana.fernandes@hitmanagement.pt</a></li>
     </ul>
-    <p class="legal">Boceto de trabajo. Enlace de revisión, no es la web pública. Reel y fotografías de la propia Viviana Zappa; derechos de uso pendientes de confirmar.</p>
+    <p class="legal">Work-in-progress draft. Review link, not the public website. Showreel and photographs supplied by Viviana Zappa; usage rights to be confirmed.</p>
   </div>
 </section>
 </main>
 
-<dialog id="zoom" aria-label="Foto ampliada"><img id="zi" alt=""></dialog>
+<dialog id="zoom" aria-label="Enlarged photo"><img id="zi" alt=""></dialog>
 
 <script>
 const dlg=document.getElementById('zoom'),zi=document.getElementById('zi');
 document.querySelectorAll('#grid button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;dlg.showModal()}));
 dlg.addEventListener('click',()=>dlg.close());
-document.getElementById('pdf').addEventListener('click',e=>{e.preventDefault();e.target.textContent='PDF pendiente de la ficha confirmada'});
 </script>
-<script>
-// Prueba de letras para el nombre: ?letra=a…f (ver tipos.html). Sin parámetro, se queda Outfit.
-(function(){
-  var f={a:'Outfit',b:'Jost',c:'Manrope',d:'DM Sans',e:'Figtree',f:'Work Sans'}[new URLSearchParams(location.search).get('letra')];
-  if(!f||f==='Outfit')return;
-  var l=document.createElement('link');l.rel='stylesheet';
-  l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@300&display=swap';
-  document.head.appendChild(l);
-  document.querySelector('.first h1').style.fontFamily='"'+f+'",var(--display)';
-})();
-</script>
+<script src="assets/letras.js"></script>
 </body>
 </html>
